@@ -1,0 +1,14 @@
+# your own settings and anything fetched or written while running
+config.json
+downloads/
+__pycache__/
+*.pyc
+.DS_Store
+tools/kstuff14-up/kraken-run/
+tools/kstuff14-up/logs/
+tools/kstuff14-up/payloads/nexHEN-*.elf
+tools/mac-auto-retry/logs/
+tools/mac-auto-retry/*.log
+tools/mac-auto-retry/STOP
+tools/emu14/shadowmountplus-*.elf
+tools/upstream-emu/

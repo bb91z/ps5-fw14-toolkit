@@ -1,0 +1,101 @@
+{
+  "kstuff": {
+    "elf": "payloads/kstuff-ng643-8aadb4e-5b9f4e43.elf",
+    "sha256": "5b9f4e4398534f062c82df79cc2364dd8814c112d5f95fe347f1c174d876ec99"
+  },
+  "hen": {
+    "elf": "payloads/nexHEN-PS5-v1.10-7ca88ac3.elf",
+    "sha256": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
+    "ports": [
+      9090,
+      9028,
+      5055,
+      9048
+    ],
+    "done_marks": [
+      "handed to the loader"
+    ],
+    "after_send": [
+      "This HEN is nexHEN v1.10. Its loader hands over within seconds; the HEN then starts by itself.",
+      "It puts its menu into the system UI within seconds of its start. Touch nothing while that happens.",
+      "If the picture goes away and comes back ONCE: the HEN reloaded the home screen, or the system UI restarted. Wait; lines below say which.",
+      "If it keeps going away again and again (every half minute or more): turn the console off",
+      "(Turn Off PS5 in the menu, or hold the power button on the console until its second beep).",
+      "Do NOT use Update nexHEN in its menu, and do not send anything else in this boot."
+    ],
+    "klog": {
+      "port": 3232,
+      "show": [
+        "[Boot]",
+        "[Daemon]",
+        "[ShellUI]",
+        "[Mono]",
+        "[Version]",
+        "[HOOK]",
+        "[Kstuff]",
+        "[Payload]",
+        "[Update]",
+        "[IPC]",
+        "[Services]",
+        "[Welcome]",
+        "[Overlay]",
+        "[Toolbox]",
+        "[Settings]",
+        "[QuickMenu]",
+        "[Unload]",
+        "[Process]",
+        "[LaunchUri]",
+        "[TitleIDs]",
+        "[Relay]",
+        "[HomeUI]",
+        "[PKG] Listening",
+        "No decrypt hook",
+        "watching ioctl",
+        "No RunScript hook"
+      ],
+      "notes": [
+        {
+          "when": "Injected into SceShellUI",
+          "say": "the HEN says it put its menu part into the system UI. Wait for its ready line (or a restart of the UI)."
+        },
+        {
+          "when": "is ready, hooks installed",
+          "say": "THE HEN'S MENU PART REPORTS READY. Look for the nexHEN Toolbox entry in Settings."
+        },
+        {
+          "when": "Could not inject into SceShellUI",
+          "say": "the HEN says its injection into the system UI did not work. It makes up to 3 attempts per start of the system UI, about 35 s apart, then goes quiet."
+        },
+        {
+          "when": "did not survive injection",
+          "say": "THE HEN GAVE UP ON ITS MENU: the system UI restarted after the injection. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[Mono] No runtime domain",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above): no menu from this injection. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[Version] Could not set SystemSoftwareVersionInfo",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above): no menu from this injection. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[Mono] Could not install the hooks",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above), but its hooks stay in the system UI. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[ShellUI] No LayerManager",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above), but its hooks stay in the system UI. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[ShellUI] Looking up the Game scene threw",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above), but its hooks stay in the system UI. Its services stay up. Do not load it again in this boot."
+        },
+        {
+          "when": "[ShellUI] The Game scene has no root widget",
+          "say": "THE HEN'S MENU PART STOPPED EARLY (the line above), but its hooks stay in the system UI. Its services stay up. Do not load it again in this boot."
+        }
+      ]
+    }
+  },
+  "kraken_dir": "kraken-run"
+}
